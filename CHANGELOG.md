@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Entity picker like Home Assistant's: icon, name, area · device, entity ID and current state; search across all of them, keyboard navigation, shows the blueprint's domain filter
 - Sets itself up automatically once an NSPanel Easy device is found via zeroconf – no "Add integration" step needed after installing
 - Manual "Add integration" no longer shows a confirmation dialog
 - Removing the integration is remembered, so it is not re-added automatically

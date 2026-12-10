@@ -21,7 +21,14 @@ const autos={'1700000000000':{id:'1700000000000',alias:'NSPanel Wohnzimmer',desc
  '1700000000001':{id:'1700000000001',alias:'Licht Flur',triggers:[],actions:[]}};
 window.SAVED=[];
 add('select.nspanel_wohnzimmer_display_model','NSPanel US',{friendly_name:'Display model'});
-const hass={states,entities:{'select.nspanel_wohnzimmer_display_model':{entity_id:'select.nspanel_wohnzimmer_display_model',device_id:'dev1'}},
+add('sensor.netz_leistung','231.14',{friendly_name:'Netz Leistung',unit_of_measurement:'W',device_class:'power'});
+add('sensor.spuelmaschine_leistung','3.0',{friendly_name:'Spülmaschine Leistung',unit_of_measurement:'W',device_class:'power'});
+const hass={states,
+ entities:{'select.nspanel_wohnzimmer_display_model':{entity_id:'select.nspanel_wohnzimmer_display_model',device_id:'dev1'},
+  'light.deckenlicht':{entity_id:'light.deckenlicht',device_id:'dev3'},'sensor.aussen_temperatur':{entity_id:'sensor.aussen_temperatur',area_id:'garten'},
+  'sensor.netz_leistung':{entity_id:'sensor.netz_leistung',device_id:'dev4'},'sensor.spuelmaschine_leistung':{entity_id:'sensor.spuelmaschine_leistung',device_id:'dev5'}},
+ devices:{dev1:{id:'dev1',name:'nspanel-wohnzimmer',area_id:'wohnzimmer'},dev3:{id:'dev3',name:'Hue Deckenlicht',area_id:'wohnzimmer'},dev4:{id:'dev4',name:'Stromzähler',area_id:'keller'},dev5:{id:'dev5',name:'Spülmaschine',area_id:'kueche'}},
+ areas:{wohnzimmer:{area_id:'wohnzimmer',name:'Wohnzimmer'},garten:{area_id:'garten',name:'Garten'},keller:{area_id:'keller',name:'Keller'},kueche:{area_id:'kueche',name:'Küche'}},
  callWS:async m=>{if(m.type==='blueprint/list')return{'edwardtfn/nspanel_easy_blueprint.yaml':{metadata:md}};if(m.type==='config_entries/get')return[{entry_id:'e1'}];if(m.type==='config/device_registry/list')return[{id:'dev1',name:'nspanel-wohnzimmer',model:'NSPanel',config_entries:['e1']},{id:'dev2',name:'esp-garage',model:'esp32',config_entries:['e1']},{id:'dev3',name:'Hue',config_entries:['x']}];throw new Error('ws '+m.type)},
  callApi:async(meth,path,body)=>{const id=decodeURIComponent(path.split('/').pop());if(meth==='GET'){if(!autos[id])throw new Error('404');return JSON.parse(JSON.stringify(autos[id]))}SAVED.push({id,body});autos[id]=body;return{result:'ok'}}};
 await import('/custom_components/nspanel_easy_editor/frontend/nspanel-easy-editor.js');

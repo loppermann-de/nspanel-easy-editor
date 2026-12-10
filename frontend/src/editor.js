@@ -98,6 +98,18 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 .sw button{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);cursor:pointer}
 .mlt{border:1px solid var(--line);border-radius:8px;padding:4px 12px;background:var(--primary-background-color)}
 .mlt .chk{margin:0}
+.ep{position:relative}
+.el{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:4px;max-height:340px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:4px 0}
+.eo{display:flex;gap:12px;align-items:center;padding:8px 12px;cursor:pointer;min-height:56px}
+.eo:hover,.eo.act{background:rgba(127,127,127,.14)}
+.eo.cur{cursor:default;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;min-height:0}
+.eo.cur:hover{background:none}
+.eo-i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.15);color:var(--state-icon-color,var(--mute))}
+.eo-t{flex:1;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.eo-t b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eo-t small,.eo-t code{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.eo-v{flex:none;max-width:40%;font-size:14px;color:var(--mute);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.el .em{padding:10px 14px;font-size:13px;color:var(--mute)}
 .dur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dur label{font-size:13px;color:var(--mute)}
 .hint{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;margin:0 0 14px}
@@ -455,18 +467,59 @@ function createApp(root, H) {
   const optsOf = k => OPTS[k] ? OPTS[k]() : (KT[k]?.o || []);
   const TMAP = k => { const x = KT[k]; if (!x) return 'text'; return ({entity: x.m ? 'entities' : 'entity', color_rgb:'color', boolean:'bool', select: x.m ? 'multi' : 'select', number:'number', action:'action', duration:'duration', device:'device', icon:'icon', text:'text'})[x.t] || 'text'; };
 
-  /* ----- entity lists for pickers ----- */
-  const dlCache = {};
-  function entOptions(k) {
-    const f = KT[k]?.filter, fl = f ? (Array.isArray(f) ? f : [f]) : [];
-    const key = JSON.stringify(fl);
-    if (dlCache[key]) return dlCache[key];
+  /* ----- entity picker: rich list like Home Assistant's own ----- */
+  const filtOf = k => { const f = KT[k]?.filter; return f ? (Array.isArray(f) ? f : [f]) : []; };
+  function entCands(k) {
+    const fl = filtOf(k);
     const ok = s => !fl.length || fl.some(x => {
       const d = x.domain ? [].concat(x.domain) : null, c = x.device_class ? [].concat(x.device_class) : null;
       return (!d || d.includes(s.entity_id.split('.')[0])) && (!c || c.includes(s.attributes.device_class));
     });
-    return dlCache[key] = Object.values(H().states).filter(ok).sort((a,b) => a.entity_id.localeCompare(b.entity_id))
-      .map(s => `<option value="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || '')}</option>`).join('');
+    return Object.values(H().states).filter(ok).map(s => entInfo(s.entity_id)).sort((a,b) => a.name.localeCompare(b.name, LANG));
+  }
+  function entInfo(e) {
+    const h = H(), s = st(e), r = (h.entities || {})[e] || {};
+    const dev = r.device_id && (h.devices || {})[r.device_id];
+    const aid = r.area_id || (dev && dev.area_id), area = aid && (h.areas || {})[aid];
+    const info = {e, s, name: (s && s.attributes.friendly_name) || r.name || e, dev: dev ? (dev.name_by_user || dev.name || '') : '', area: area ? area.name : ''};
+    info.q = [info.name, e, info.dev, info.area].join(' ').toLowerCase();
+    return info;
+  }
+  const hasStateIcon = () => !!customElements.get('ha-state-icon');
+  const entIco = x => hasStateIcon() && x.s ? `<ha-state-icon data-si="${esc(x.e)}"></ha-state-icon>` : I(icon('', x.e, 'help-circle-outline'), 22);
+  function entRow(x, cls, i) {
+    const sub = [x.area, x.dev && x.dev !== x.name ? x.dev : ''].filter(Boolean).join(' · ');
+    return `<div class="eo ${cls}" ${cls === 'cur' ? '' : `role="option" data-pick="${esc(x.e)}" data-i="${i}"`}><span class="eo-i">${entIco(x)}</span><span class="eo-t"><b>${esc(x.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<code>${esc(x.e)}</code></span><span class="eo-v">${esc(val(x.e))}</span></div>`;
+  }
+  function hydrate(n) { n.querySelectorAll('ha-state-icon[data-si]').forEach(el => { el.hass = H(); el.stateObj = st(el.dataset.si); }); }
+  function entHint(v) { if (!v) return ''; return st(v) ? entRow(entInfo(v), 'cur') : `<span class="err">${esc(t('field.entity_missing'))}</span>`; }
+  function filtText(k) {
+    const fl = filtOf(k); if (!fl.length) return '';
+    return fl.map(x => [].concat(x.domain || []).join('/') + (x.device_class ? ' (' + [].concat(x.device_class).join('/') + ')' : '')).filter(Boolean).join(', ');
+  }
+  const EMAX = 60;
+  let ePick = null;
+  function entOpen(f, full) {
+    const k = f.dataset.k, box = root.getElementById('el_' + k); if (!box) return;
+    const words = full ? [] : f.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const all = entCands(k), L = words.length ? all.filter(x => words.every(w => x.q.includes(w))) : all;
+    ePick = {f, k, box, L: L.slice(0, EMAX), a: -1};
+    const ft = filtText(k);
+    box.innerHTML = (ft ? `<div class="em">${esc(t('field.entity_filter', ft))}</div>` : '') +
+      (L.length ? ePick.L.map((x, i) => entRow(x, '', i)).join('') : `<div class="em">${esc(t('field.entity_none'))}</div>`) +
+      (L.length > EMAX ? `<div class="em">${esc(t('field.entity_more', L.length - EMAX))}</div>` : '');
+    box.hidden = false; f.setAttribute('aria-expanded', 'true'); hydrate(box);
+  }
+  function entClose() { if (!ePick) return; ePick.box.hidden = true; ePick.f.setAttribute('aria-expanded', 'false'); ePick = null; }
+  function entMove(d) {
+    if (!ePick || !ePick.L.length) return;
+    ePick.a = (ePick.a + d + ePick.L.length) % ePick.L.length;
+    ePick.box.querySelectorAll('.eo').forEach(n => n.classList.toggle('act', +n.dataset.i === ePick.a));
+    const n = ePick.box.querySelector('.eo.act'); if (n) n.scrollIntoView({block: 'nearest'});
+  }
+  function entPick(e) {
+    if (!ePick) return; const f = ePick.f;
+    f.value = e; f.dispatchEvent(new Event('input', {bubbles: true})); entClose();
   }
 
   /* ----- preview: layouts come from NSPanel Easy's HMI sources (layouts.json) ----- */
@@ -700,8 +753,8 @@ function createApp(root, H) {
     else if (type === 'action') { inner = `<textarea class="in mono" id="${id}" data-k="${k}" data-t="action" spellcheck="false" rows="6" placeholder="- action: light.toggle&#10;  target:&#10;    entity_id: light.wohnzimmer">${esc(isEmpty(v) ? '' : YAML.dump(v, {lineWidth: -1}))}</textarea>`; hint = (hint ? hint + ' ' : '') + t('field.action_hint'); }
     else if (type === 'duration') { const o = (v && typeof v === 'object') ? v : {}; inner = `<div class="dur">${[['hours',t('field.hours')],['minutes',t('field.minutes')],['seconds',t('field.seconds')]].map(([p,l]) => `<label>${l}<input type="number" min="0" class="in mono" data-k="${k}" data-t="dur" data-p="${p}" value="${esc(o[p] ?? '')}"></label>`).join('')}</div>`; }
     else if (type === 'entity') {
-      inner = `<input class="in mono" id="${id}" data-k="${k}" data-t="entity" value="${esc(v ?? '')}" placeholder="${esc(t('field.entity_search'))}" list="dl_${k}" autocomplete="off" spellcheck="false"><datalist id="dl_${k}">${entOptions(k)}</datalist>`;
-      extra = `<small data-hint="${esc(k)}"${v && !st(v) ? ' class="err"' : ''}>${entHint(v)}</small>`;
+      inner = `<div class="ep"><input class="in mono" id="${id}" data-k="${k}" data-t="entity" value="${esc(v ?? '')}" placeholder="${esc(t('field.entity_search'))}" role="combobox" aria-expanded="false" aria-controls="el_${k}" autocomplete="off" spellcheck="false"><div class="el" id="el_${k}" role="listbox" hidden></div></div>`;
+      extra = `<div data-hint="${esc(k)}">${entHint(v)}</div>`;
     }
     else { const big = isA && k === '@description'; inner = big ? `<textarea class="in" id="${id}" data-k="${k}" data-t="text" rows="2">${esc(v ?? '')}</textarea>` : `<input class="in" id="${id}" data-k="${k}" data-t="text" value="${esc(v ?? '')}" ${typeof d === 'string' && d ? `placeholder="${esc(t('field.default_val', d))}"` : ''}>`; }
     return `<label class="fld" for="${id}"><span>${esc(label)} ${tag}</span>${inner}${extra}${hint ? `<small>${esc(hint)}</small>` : ''}</label>`;
@@ -710,8 +763,8 @@ function createApp(root, H) {
     const d = def(cur.el);
     const gs = d.go || (cur.el.startsWith('sec:') ? '' : KSEC[(d.f.find(f => KSEC[f[0]]) || [])[0]]);
     $('insp').innerHTML = `<h2>${esc(d.t)}</h2>${d.s ? `<p class="s">${esc(d.s)}</p>` : ''}${d.x ? `<p class="hint">${esc(d.x)}</p>` : ''}${d.f.filter(f => f[0][0] === '@' || KT[f[0]]).map(field).join('')}${gs && SCH.some(s => s.id === gs) ? `<button class="btn" data-go="${gs}"><ha-icon icon="mdi:format-list-bulleted"></ha-icon>${esc(t('field.all_fields', SECN(gs)))}</button>` : ''}`;
+    ePick = null; hydrate($('insp'));
   }
-  function entHint(v) { if (!v) return ''; const s = st(v); return s ? esc(t('field.entity_current', s.attributes.friendly_name || '', val(v))) : esc(t('field.entity_missing')); }
   const SECN = id => (SCH.find(s => s.id === id) || {}).n || id;
 
   /* ----- yaml + backups ----- */
@@ -771,8 +824,17 @@ function createApp(root, H) {
     }
     if (ty === 'icon') { const p = root.getElementById('pv_' + k); if (p) p.innerHTML = I(icon(f.value.trim() || DEF[k], '', 'help'), 26); }
     if (ty === 'device' || ty === 'select') return put(k, f.value);
-    if (ty === 'entity') { const h = $('insp').querySelector(`[data-hint="${k}"]`), v = f.value.trim(); if (h) { h.innerHTML = entHint(v); h.classList.toggle('err', !!v && !st(v)); } }
+    if (ty === 'entity') { const h = $('insp').querySelector(`[data-hint="${k}"]`), v = f.value.trim(); if (h) { h.innerHTML = entHint(v); hydrate(h); } if (root.activeElement === f) entOpen(f); }
     put(k, f.value.trim() ? f.value.trim() : '');
+  });
+  $('insp').addEventListener('focusin', e => { if (e.target.dataset?.t === 'entity') { entOpen(e.target, true); e.target.select(); } });
+  $('insp').addEventListener('focusout', e => { if (ePick && e.target === ePick.f) entClose(); });
+  $('insp').addEventListener('mousedown', e => { const o = e.target.closest('[data-pick]'); if (o) { e.preventDefault(); entPick(o.dataset.pick); } else if (e.target.closest('.el')) e.preventDefault(); });
+  $('insp').addEventListener('keydown', e => {
+    if (!ePick || e.target !== ePick.f) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); entMove(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Enter') { e.preventDefault(); const x = ePick.L[ePick.a] || (ePick.L.length === 1 && ePick.L[0]); if (x) entPick(x.e); else entClose(); }
+    else if (e.key === 'Escape') { e.preventDefault(); entClose(); }
   });
   $('bSave').addEventListener('click', save);
   $('bDiscard').addEventListener('click', () => { if (isNew) { AUTOS.length ? openAuto(AUTOS[0].id) : startNew(); } else openAuto(curId); });
