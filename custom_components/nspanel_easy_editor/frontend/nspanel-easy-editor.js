@@ -3970,6 +3970,7 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 .eo-t b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .eo-t small,.eo-t code{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
 .eo-v{flex:none;max-width:40%;font-size:14px;color:var(--mute);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs ha-selector{display:block}
 .el .em{padding:10px 14px;font-size:13px;color:var(--mute)}
 .dur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dur label{font-size:13px;color:var(--mute)}
@@ -4128,6 +4129,7 @@ function createApp(root, H) {
   let SCH = [], KT = {}, KSEC = {}, DEF = {}, RANK = {}, BP_PATH = '', BP_NAME = '';
   let DEVICES = [], AUTOS = [], MD = null;
   let curId = null, orig = null, S = null, dirty = false, isNew = false;
+  let HASEL = !!customElements.get('ha-selector');
   let cur = {view:'home', page:1, el:'clock:', sub:'cl', sec:'localization'}, live = true;
 
   /* ----- schema from the installed blueprint ----- */
@@ -4136,7 +4138,7 @@ function createApp(root, H) {
     let i = 0;
     const addKey = (sec, k, v) => {
       const sel = v.selector || {}, t = Object.keys(sel)[0] || 'text', o = sel[t] || {};
-      const x = {t, l: tr(v.name) || k, d: tr(v.description || '').split('\n')[0].slice(0, 200), m: !!o.multiple, mn: o.min, mx: o.max, filter: o.filter, o: null};
+      const x = {t, l: tr(v.name) || k, d: tr(v.description || '').split('\n')[0].slice(0, 200), m: !!o.multiple, mn: o.min, mx: o.max, filter: o.filter, sel, o: null};
       if (t === 'select') x.o = (o.options || []).map(p => typeof p === 'string' ? [p,p] : [String(p.value), tr(p.label)]);
       KT[k] = x; KSEC[k] = sec.id; RANK[k] = i++;
       if (v.default !== undefined && v.default !== null && !(Array.isArray(v.default) && !v.default.length && t !== 'select') && v.default !== '') DEF[k] = v.default;
@@ -4610,6 +4612,9 @@ function createApp(root, H) {
     else if (type === 'icon') { inner = `<div class="row"><span class="ico" id="pv_${k}">${I(icon(v || d, '', 'help'), 26)}</span><input class="in mono" id="${id}" data-k="${k}" data-t="icon" value="${esc(v || '')}" placeholder="${esc(d || 'mdi:lightbulb')}"></div>`; hint = hint || (t('field.icon_hint') + ' ' + (d ? t('field.default_val', d) : t('field.icon_entity'))); }
     else if (type === 'color') { const has = isRGB(v); inner = `<div class="row"><input type="color" class="col" id="${id}" data-k="${k}" data-t="color" value="${hex(has ? v : d)}"><span class="in mono" style="display:flex;align-items:center">${has ? '[' + v.join(', ') + ']' : isRGB(d) ? t('field.default') + ' [' + d.join(', ') + ']' : t('field.default')}</span>${has ? `<button class="clr" data-clr="${k}">${esc(t('field.default'))}</button>` : ''}</div><div class="sw">${SW.map(c => `<button style="background:rgb(${c})" data-sw="${k}" data-c="${c}" aria-label="Farbe ${c}"></button>`).join('')}</div>`; }
     else if (type === 'number') { const x = KT[k] || {}; inner = `<input type="number" class="in mono" id="${id}" data-k="${k}" data-t="number" ${x.mn != null ? `min="${x.mn}"` : ''} ${x.mx != null ? `max="${x.mx}"` : ''} value="${esc(v ?? '')}" placeholder="${esc(d ?? '')}">`; if (d != null) hint = (hint ? hint + ' ' : '') + t('field.default_val', d); }
+    else if ((type === 'entity' || type === 'entities') && HASEL && KT[k]) {
+      return `<div class="fld"><span>${esc(label)} ${tag}</span><div class="hs" data-hs="${esc(k)}"></div>${hint ? `<small>${esc(hint)}</small>` : ''}</div>`;
+    }
     else if (type === 'entities') { inner = `<textarea class="in mono" id="${id}" data-k="${k}" data-t="entities" spellcheck="false" placeholder="binary_sensor.bewegung_flur">${esc([].concat(v || []).join('\n'))}</textarea>`; hint = (hint ? hint + ' ' : '') + t('field.entities_hint'); }
     else if (type === 'action') { inner = `<textarea class="in mono" id="${id}" data-k="${k}" data-t="action" spellcheck="false" rows="6" placeholder="- action: light.toggle&#10;  target:&#10;    entity_id: light.wohnzimmer">${esc(isEmpty(v) ? '' : YAML.dump(v, {lineWidth: -1}))}</textarea>`; hint = (hint ? hint + ' ' : '') + t('field.action_hint'); }
     else if (type === 'duration') { const o = (v && typeof v === 'object') ? v : {}; inner = `<div class="dur">${[['hours',t('field.hours')],['minutes',t('field.minutes')],['seconds',t('field.seconds')]].map(([p,l]) => `<label>${l}<input type="number" min="0" class="in mono" data-k="${k}" data-t="dur" data-p="${p}" value="${esc(o[p] ?? '')}"></label>`).join('')}</div>`; }
@@ -4624,7 +4629,27 @@ function createApp(root, H) {
     const d = def(cur.el);
     const gs = d.go || (cur.el.startsWith('sec:') ? '' : KSEC[(d.f.find(f => KSEC[f[0]]) || [])[0]]);
     $('insp').innerHTML = `<h2>${esc(d.t)}</h2>${d.s ? `<p class="s">${esc(d.s)}</p>` : ''}${d.x ? `<p class="hint">${esc(d.x)}</p>` : ''}${d.f.filter(f => f[0][0] === '@' || KT[f[0]]).map(field).join('')}${gs && SCH.some(s => s.id === gs) ? `<button class="btn" data-go="${gs}"><ha-icon icon="mdi:format-list-bulleted"></ha-icon>${esc(t('field.all_fields', SECN(gs)))}</button>` : ''}`;
-    ePick = null; hydrate($('insp'));
+    ePick = null; hydrate($('insp')); mountSel();
+  }
+  /* Home Assistant's own selector (same look and blueprint filters as in HA); own picker is the fallback. */
+  function mountSel() {
+    $('insp').querySelectorAll('[data-hs]').forEach(n => {
+      const k = n.dataset.hs, x = KT[k], el = document.createElement('ha-selector');
+      el.hass = H(); el.selector = x.sel; el.required = false;
+      const v = raw(k); el.value = isEmpty(v) ? (x.m ? [] : '') : v;
+      el.addEventListener('value-changed', ev => { ev.stopPropagation(); const nv = ev.detail.value; el.value = nv; put(k, nv ?? ''); });
+      n.append(el);
+    });
+  }
+  async function loadSel() {
+    if (HASEL) return;
+    try {
+      const h = await window.loadCardHelpers?.();
+      if (h) await h.createCardElement({type: 'tile', entity: 'sun.sun'});
+      for (const c of ['hui-tile-card', 'hui-entities-card']) { try { await customElements.get(c)?.getConfigElement?.(); } catch (e) {} }
+    } catch (e) {}
+    await Promise.race([customElements.whenDefined('ha-selector'), new Promise(r => setTimeout(r, 5000))]);
+    if (customElements.get('ha-selector')) { HASEL = true; if (S && !$('app').hidden) insp(); }
   }
   const SECN = id => (SCH.find(s => s.id === id) || {}).n || id;
 
@@ -4735,10 +4760,11 @@ function createApp(root, H) {
   let pend = false, lastStates = null;
   setInterval(() => { if (!$('app').hidden && (cur.view === 'home' || cur.sub === 'ss')) draw(); }, 30000);
   loadAll();
+  loadSel();
   return {
     onHass() {
       const s = H().states; if (s === lastStates || pend || !S) return; lastStates = s; pend = true;
-      setTimeout(() => { pend = false; if (live && !$('app').hidden) draw(); }, 1000);
+      setTimeout(() => { pend = false; if (live && !$('app').hidden) draw(); $('insp').querySelectorAll('ha-selector').forEach(e => { e.hass = H(); }); }, 1000);
     },
   };
 }

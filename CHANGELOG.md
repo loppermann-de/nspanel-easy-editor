@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Entity picker like Home Assistant's: icon, name, area · device, entity ID and current state; search across all of them, keyboard navigation, shows the blueprint's domain filter
+- Entity fields use Home Assistant's own entity picker (same look and blueprint filters as in the automation editor, multi-entity fields included); a built-in picker with area, device and state is the fallback
 - Sets itself up automatically once an NSPanel Easy device is found via zeroconf – no "Add integration" step needed after installing
 - Manual "Add integration" no longer shows a confirmation dialog
 - Removing the integration is remembered, so it is not re-added automatically
