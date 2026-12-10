@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;--primary-color:#03a9f4;--primary-background-color:#fafafa;--card-background-color:#fff;--primary-text-color:#212121;--secondary-text-color:#727272;--divider-color:#e0e0e0}</style></head><body>
+<script>
+customElements.define('ha-icon',class extends HTMLElement{connectedCallback(){this.textContent='◆';this.style.fontSize=getComputedStyle(this).getPropertyValue('--mdc-icon-size')||'20px'}});
+customElements.define('ha-menu-button',class extends HTMLElement{connectedCallback(){this.textContent='☰'}});
+</script>
+<script type="module">
+const md=await (await fetch('bp.json')).json();
+const states={};
+const add=(id,state,attr={})=>states[id]={entity_id:id,state,attributes:attr};
+add('automation.nspanel_wohnzimmer','on',{id:'1700000000000',friendly_name:'NSPanel Wohnzimmer'});
+add('automation.licht_flur','on',{id:'1700000000001',friendly_name:'Licht Flur'});
+add('light.deckenlicht','on',{friendly_name:'Deckenlicht',brightness:200});
+add('light.stehlampe','off',{friendly_name:'Stehlampe'});
+add('cover.rollladen','open',{friendly_name:'Rollladen Wohnzimmer',current_position:70});
+add('sensor.aussen_temperatur','4.53',{friendly_name:'Außen',unit_of_measurement:'°C',device_class:'temperature'});
+add('sensor.luftfeuchte','54',{friendly_name:'Luftfeuchte',unit_of_measurement:'%'});
+add('climate.nspanel_wohnzimmer_thermostat','heat',{friendly_name:'Wohnzimmer Thermostat',current_temperature:21.3,temperature:22,hvac_modes:['heat','off'],min_temp:7,max_temp:35});
+add('weather.forecast_home','sunny',{friendly_name:'Zuhause'});
+add('binary_sensor.fenster','on',{friendly_name:'Fenster',device_class:'window'});
+const autos={'1700000000000':{id:'1700000000000',alias:'NSPanel Wohnzimmer',description:'',use_blueprint:{path:'edwardtfn/nspanel_easy_blueprint.yaml',input:{nspanel_name:'dev1',climate:'climate.nspanel_wohnzimmer_thermostat',entity01:'light.deckenlicht',entity02:'light.stehlampe',entity03:'cover.rollladen',button_page01_label:'Wohnzimmer',outdoortemp:'sensor.aussen_temperatur',weather_entity:'weather.forecast_home',home_value01:'sensor.luftfeuchte',chip01:'binary_sensor.fenster',chip01_icon:'mdi:window-open',left_button_hold_custom_action:[{action:'light.toggle',target:{entity_id:'light.stehlampe'}}],wake_up_sensors:['binary_sensor.fenster']}}},
+ '1700000000001':{id:'1700000000001',alias:'Licht Flur',triggers:[],actions:[]}};
+window.SAVED=[];
+add('select.nspanel_wohnzimmer_display_model','NSPanel US',{friendly_name:'Display model'});
+const hass={states,entities:{'select.nspanel_wohnzimmer_display_model':{entity_id:'select.nspanel_wohnzimmer_display_model',device_id:'dev1'}},
+ callWS:async m=>{if(m.type==='blueprint/list')return{'edwardtfn/nspanel_easy_blueprint.yaml':{metadata:md}};if(m.type==='config_entries/get')return[{entry_id:'e1'}];if(m.type==='config/device_registry/list')return[{id:'dev1',name:'nspanel-wohnzimmer',model:'NSPanel',config_entries:['e1']},{id:'dev2',name:'esp-garage',model:'esp32',config_entries:['e1']},{id:'dev3',name:'Hue',config_entries:['x']}];throw new Error('ws '+m.type)},
+ callApi:async(meth,path,body)=>{const id=decodeURIComponent(path.split('/').pop());if(meth==='GET'){if(!autos[id])throw new Error('404');return JSON.parse(JSON.stringify(autos[id]))}SAVED.push({id,body});autos[id]=body;return{result:'ok'}}};
+await import('/custom_components/nspanel_easy_editor/frontend/nspanel-easy-editor.js');
+const el=document.createElement('nspanel-easy-editor');document.body.append(el);el.narrow=false;el.hass=hass;window.EL=el;
+</script></body></html>

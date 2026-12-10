@@ -1,0 +1,15 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NSPanel Easy Editor",
+        "description": "Fügt der Seitenleiste einen grafischen Editor für deine NSPanel-Easy-Automationen hinzu. Nur Administratoren können ihn öffnen."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "NSPanel Easy Editor ist bereits eingerichtet.",
+      "removed_by_user": "Vom Benutzer entfernt. Über „Integration hinzufügen“ wieder einrichten.",
+      "already_configured": "NSPanel Easy Editor ist bereits eingerichtet."
+    }
+  }
+}

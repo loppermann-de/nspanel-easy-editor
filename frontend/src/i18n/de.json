@@ -1,0 +1,752 @@
+{
+ "_name": "Deutsch",
+ "days": [
+  "Sonntag",
+  "Montag",
+  "Dienstag",
+  "Mittwoch",
+  "Donnerstag",
+  "Freitag",
+  "Samstag"
+ ],
+ "days_short": [
+  "So.",
+  "Mo.",
+  "Di.",
+  "Mi.",
+  "Do.",
+  "Fr.",
+  "Sa."
+ ],
+ "months": [
+  "Januar",
+  "Februar",
+  "März",
+  "April",
+  "Mai",
+  "Juni",
+  "Juli",
+  "August",
+  "September",
+  "Oktober",
+  "November",
+  "Dezember"
+ ],
+ "months_short": [
+  "Jan",
+  "Feb",
+  "Mär",
+  "Apr",
+  "Mai",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Okt",
+  "Nov",
+  "Dez"
+ ],
+ "states": {
+  "on": "an",
+  "off": "aus",
+  "open": "offen",
+  "closed": "zu",
+  "opening": "öffnet",
+  "closing": "schließt",
+  "home": "zuhause",
+  "not_home": "weg",
+  "playing": "spielt",
+  "paused": "Pause",
+  "idle": "bereit",
+  "locked": "zu",
+  "unlocked": "offen",
+  "heat": "Heizen",
+  "cool": "Kühlen",
+  "auto": "Auto"
+ },
+ "sections": {
+  "device": "Gerät",
+  "localization": "Sprache und Format",
+  "weather_temperature": "Wetter und Temperatur",
+  "home_page_entites_states": "Startseite · Entitätswerte",
+  "home_page_custom_buttons": "Startseite · eigene Buttons",
+  "home_page_general_settings": "Startseite · Allgemein",
+  "chips": "Chips",
+  "climate_settings": "Thermostat",
+  "climate_page_settings": "Klimaseite",
+  "water_heater_page_settings": "Warmwasserseite",
+  "humidifier_page_settings": "Luftbefeuchterseite",
+  "qrcode_settings": "QR-Code",
+  "hardware_buttons": "Hardware-Tasten",
+  "button_pages": "Buttonseiten · Allgemein",
+  "button_page_01": "Buttonseite 1",
+  "button_page_02": "Buttonseite 2",
+  "button_page_03": "Buttonseite 3",
+  "button_page_04": "Buttonseite 4",
+  "entities_pages": "Entitätenseiten · Allgemein",
+  "entities_page_01": "Entitätenseite 1",
+  "entities_page_02": "Entitätenseite 2",
+  "entities_page_03": "Entitätenseite 3",
+  "entities_page_04": "Entitätenseite 4",
+  "utitilities_page": "Hilfsprogramme (Energiefluss)",
+  "notifications": "Benachrichtigungen",
+  "screensaver_settings": "Bildschirmschoner",
+  "media_player_settings": "Mediaplayer",
+  "entity_details_pages_settings": "Detailseiten",
+  "versioning": "Versionen",
+  "advanced_settings": "Erweitert"
+ },
+ "blueprint_rules": [
+  [
+   "Left hardware button",
+   "g",
+   "Linke Taste"
+  ],
+  [
+   "Right hardware button",
+   "g",
+   "Rechte Taste"
+  ],
+  [
+   "Hardware Buttons",
+   "g",
+   "Hardware-Tasten"
+  ],
+  [
+   "Activate relay (\\d) local fallback - Enable/Disable",
+   "g",
+   "Relais $1 · lokaler Fallback"
+  ],
+  [
+   "Relay (\\d)",
+   "g",
+   "Relais $1"
+  ],
+  [
+   "Outdoor Temperature Sensor",
+   "g",
+   "Außentemperatur"
+  ],
+  [
+   "Indoor Temperature Sensor",
+   "g",
+   "Innentemperatur"
+  ],
+  [
+   "NSPanel Temperature Sensor",
+   "g",
+   "Panel-Temperatursensor"
+  ],
+  [
+   "Calibration Reference",
+   "g",
+   "Kalibrier-Referenz"
+  ],
+  [
+   "Home [Pp]age",
+   "g",
+   "Startseite"
+  ],
+  [
+   "Climate page",
+   "g",
+   "Klimaseite"
+  ],
+  [
+   "Water heater page",
+   "g",
+   "Warmwasserseite"
+  ],
+  [
+   "Humidifier page",
+   "g",
+   "Luftbefeuchterseite"
+  ],
+  [
+   "Utilities [Pp]age",
+   "g",
+   "Hilfsprogramme"
+  ],
+  [
+   "Button page (\\d)",
+   "g",
+   "Buttonseite $1"
+  ],
+  [
+   "Entity page (\\d)",
+   "g",
+   "Entitätenseite $1"
+  ],
+  [
+   "Weather pages",
+   "g",
+   "Wetterseiten"
+  ],
+  [
+   "Entity State",
+   "g",
+   "Wert"
+  ],
+  [
+   "Custom [Bb]utton",
+   "g",
+   "Eigener Button"
+  ],
+  [
+   "Icon color",
+   "g",
+   "Icon-Farbe"
+  ],
+  [
+   "Text color",
+   "g",
+   "Textfarbe"
+  ],
+  [
+   "Require confirmation",
+   "g",
+   "Bestätigung verlangen"
+  ],
+  [
+   "[Cc]ustom hold action",
+   "g",
+   "eigene Halte-Aktion"
+  ],
+  [
+   "Hold action",
+   "g",
+   "Halte-Aktion"
+  ],
+  [
+   "[Cc]ustom action",
+   "g",
+   "eigene Aktion"
+  ],
+  [
+   "double click action",
+   "g",
+   "Doppelklick-Aktion"
+  ],
+  [
+   "hold assignment",
+   "g",
+   "Halten"
+  ],
+  [
+   "State Indicator Entity",
+   "g",
+   "Status-Entität"
+  ],
+  [
+   "State Value",
+   "g",
+   "Zustandswert"
+  ],
+  [
+   "Bar color when On",
+   "g",
+   "Balkenfarbe wenn an"
+  ],
+  [
+   "Bar color when Off",
+   "g",
+   "Balkenfarbe wenn aus"
+  ],
+  [
+   "Always Show Bar",
+   "g",
+   "Balken immer zeigen"
+  ],
+  [
+   "Visibility Pages",
+   "g",
+   "Sichtbar auf Seiten"
+  ],
+  [
+   "Labels Pages",
+   "g",
+   "Beschriftung auf Seiten"
+  ],
+  [
+   "Group (\\d)",
+   "g",
+   "Gruppe $1"
+  ],
+  [
+   "Value (\\d)",
+   "g",
+   "Wert $1"
+  ],
+  [
+   "Main Line Direction Reference",
+   "g",
+   "Hauptleitung · Richtungs-Referenz"
+  ],
+  [
+   "Main Line Direction Inverted",
+   "g",
+   "Hauptleitung · Richtung umgekehrt"
+  ],
+  [
+   "Line Direction Reference",
+   "g",
+   "Richtungs-Referenz"
+  ],
+  [
+   "Line Direction Inverted",
+   "g",
+   "Richtung umgekehrt"
+  ],
+  [
+   "Cursor Width",
+   "g",
+   "Cursorbreite"
+  ],
+  [
+   "Grid",
+   "g",
+   "Netz"
+  ],
+  [
+   "Label text",
+   "g",
+   "Beschriftung"
+  ],
+  [
+   "Label icon",
+   "g",
+   "Beschriftungs-Icon"
+  ],
+  [
+   "Label type",
+   "g",
+   "Beschriftungsart"
+  ],
+  [
+   "Page title",
+   "g",
+   "Seitentitel"
+  ],
+  [
+   "Visibility",
+   "g",
+   "Sichtbarkeit"
+  ],
+  [
+   "[Ff]ont size",
+   "g",
+   "Schriftgröße"
+  ],
+  [
+   "Background color",
+   "g",
+   "Hintergrundfarbe"
+  ],
+  [
+   "Display time",
+   "g",
+   "Uhrzeit anzeigen"
+  ],
+  [
+   "Wake-up sensors",
+   "g",
+   "Aufweck-Sensoren"
+  ],
+  [
+   "Entity override",
+   "g",
+   "Entität überschreiben"
+  ],
+  [
+   "Date Format",
+   "g",
+   "Datumsformat"
+  ],
+  [
+   "Time Format",
+   "g",
+   "Zeitformat"
+  ],
+  [
+   "Temperature Unit",
+   "g",
+   "Temperatureinheit"
+  ],
+  [
+   "System settings - ",
+   "g",
+   ""
+  ],
+  [
+   "Decimal Separator",
+   "g",
+   "Dezimaltrennzeichen"
+  ],
+  [
+   "Weather entity from HA",
+   "g",
+   "Wetter-Entität"
+  ],
+  [
+   "Show maximum temperature first",
+   "g",
+   "Höchstwert zuerst"
+  ],
+  [
+   "Compact unit display",
+   "g",
+   "Einheiten kompakt"
+  ],
+  [
+   "Sun position",
+   "g",
+   "Sonnenstand"
+  ],
+  [
+   "\\(REQUIRED\\)",
+   "g",
+   "(Pflicht)"
+  ],
+  [
+   "\\(Optional\\)",
+   "g",
+   "(optional)"
+  ],
+  [
+   "Graph minimum",
+   "g",
+   "Grafik Minimum"
+  ],
+  [
+   "Graph maximum",
+   "g",
+   "Grafik Maximum"
+  ],
+  [
+   "Graph",
+   "g",
+   "Grafik"
+  ],
+  [
+   "Inverted",
+   "g",
+   "umgekehrt"
+  ],
+  [
+   "Title",
+   "g",
+   "Titel"
+  ],
+  [
+   "Label",
+   "g",
+   "Beschriftung"
+  ],
+  [
+   "Entity",
+   "g",
+   "Entität"
+  ],
+  [
+   "Color",
+   "g",
+   "Farbe"
+  ],
+  [
+   "Row (\\d)",
+   "g",
+   "Zeile $1"
+  ],
+  [
+   "Screen saver",
+   "g",
+   "Bildschirmschoner"
+  ],
+  [
+   "Notification read",
+   "g",
+   "Benachrichtigung gelesen"
+  ],
+  [
+   "Notification unread",
+   "g",
+   "Benachrichtigung ungelesen"
+  ],
+  [
+   "Show utilities icon on Startseite",
+   "g",
+   "Hilfsprogramme-Icon auf der Startseite"
+  ],
+  [
+   "Lead time",
+   "g",
+   "Vorlaufzeit"
+  ],
+  [
+   "Calendar chips",
+   "g",
+   "Kalender-Chips"
+  ],
+  [
+   " - ",
+   "g",
+   " · "
+  ]
+ ],
+ "app.title": "NSPanel Editor",
+ "bar.automation": "Automation",
+ "bar.language": "Sprache",
+ "bar.discard": "Verwerfen",
+ "bar.save": "Speichern",
+ "status.saved": "Gespeichert",
+ "status.unsaved": "Ungespeicherte Änderungen",
+ "status.new": "Neu – nicht gespeichert",
+ "msg.loading": "Lade Daten aus Home Assistant …",
+ "msg.bp_missing_title": "Blueprint nicht gefunden",
+ "msg.bp_missing_text": "Der Editor braucht den Blueprint von NSPanel Easy in deinem Home Assistant.",
+ "msg.bp_import": "Blueprint jetzt importieren,",
+ "msg.bp_reload": "danach diese Seite neu laden.",
+ "msg.load_error": "Fehler beim Laden",
+ "note.preview": "Positionen aus den Display-Layouts von NSPanel Easy für jedes Modell. Werte und Zustände sind live aus deinem Home Assistant.",
+ "yaml.summary": "YAML, Import und Sicherungen",
+ "yaml.copy": "YAML kopieren",
+ "yaml.paste": "YAML einfügen",
+ "yaml.backups": "Sicherungen dieser Automation",
+ "yaml.backups_hint": "Vor jedem Speichern legt der Editor eine Sicherung in diesem Browser an (die letzten 10).",
+ "yaml.no_backups": "Noch keine Sicherungen.",
+ "yaml.load_backup": "Laden",
+ "dlg.title": "YAML einfügen",
+ "dlg.text": "Eine komplette Automation oder nur die Einträge unter input:. Die Werte ersetzen die aktuellen – gespeichert wird erst mit „Speichern“.",
+ "dlg.cancel": "Abbrechen",
+ "dlg.ok": "Übernehmen",
+ "dlg.placeholder": "alias: NSPanel Wohnzimmer\nuse_blueprint:\n  path: edwardtfn/nspanel_easy_blueprint.yaml\n  input:\n    …",
+ "toast.load_failed": "Automation konnte nicht geladen werden: {0}",
+ "toast.need_device": "Bitte zuerst unter „Allgemein“ das NSPanel-Gerät wählen.",
+ "toast.saved": "Gespeichert – Home Assistant lädt die Automation neu.",
+ "toast.save_failed": "Speichern fehlgeschlagen: {0}",
+ "toast.backup_loaded": "Sicherung geladen – mit „Speichern“ übernehmen.",
+ "toast.copied": "YAML kopiert",
+ "toast.copy_failed": "Kopieren nicht möglich – bitte markieren und kopieren.",
+ "toast.imported": "{0} Einträge übernommen",
+ "toast.unknown": "unbekannt: {0}",
+ "confirm.discard": "Ungespeicherte Änderungen verwerfen?",
+ "err.yaml": "YAML-Fehler: {0} (Zeile {1})",
+ "err.no_content": "Kein gültiger Inhalt.",
+ "auto.new_option": "＋ Neue NSPanel-Automation",
+ "auto.new_suffix": "(neu)",
+ "auto.default_alias": "NSPanel {0}",
+ "nav.home": "Startseite",
+ "nav.bp": "Buttonseiten",
+ "nav.ep": "Entitätenseiten",
+ "nav.more": "Weitere Seiten",
+ "nav.all": "Alle Einstellungen",
+ "nav.general": "Allgemein",
+ "nav.hint_home": "Tippe auf Uhrzeit, Chips, Werte oder Buttons.",
+ "nav.hint_all": "Alle {0} Felder des Blueprints nach Bereichen. Die Zahl zeigt, wie viele gesetzt sind.",
+ "nav.page": "Seite {0}",
+ "nav.live": "Live-Zustände",
+ "more.cl": "Klima",
+ "more.wh": "Warmwasser",
+ "more.hu": "Luftbefeuchter",
+ "more.ut": "Hilfsprogramme",
+ "more.qr": "QR-Code",
+ "more.no": "Benachrichtigung",
+ "more.ss": "Bildschirmschoner",
+ "page.climate": "Klimaseite",
+ "page.water_heater": "Warmwasserseite",
+ "page.humidifier": "Luftbefeuchterseite",
+ "field.default": "Standard",
+ "field.default_val": "Standard: {0}",
+ "field.default_suffix": "(Standard)",
+ "field.pick_device": "– Gerät wählen –",
+ "field.devices_hint": "Alle ESPHome-Geräte; NSPanels stehen oben.",
+ "field.icon_hint": "Name von materialdesignicons.com mit „mdi:“ davor.",
+ "field.icon_entity": "Leer = Icon der Entität.",
+ "field.entities_hint": "Eine Entität pro Zeile.",
+ "field.action_hint": "Aktionen als YAML, wie im Automationen-Editor von HA.",
+ "field.hours": "Stunden",
+ "field.minutes": "Minuten",
+ "field.seconds": "Sekunden",
+ "field.entity_search": "Entität suchen …",
+ "field.entity_missing": "Diese Entität gibt es in Home Assistant nicht.",
+ "field.entity_current": "{0} · aktuell: {1}",
+ "field.all_fields": "Alle Felder: {0}",
+ "opt.dot": "Punkt (21.5)",
+ "opt.comma": "Komma (21,5)",
+ "opt.active_only": "Nur wenn aktiv",
+ "opt.always": "Immer",
+ "opt.never": "Nie",
+ "opt.left": "Links",
+ "opt.center": "Mitte",
+ "opt.right": "Rechts",
+ "opt.default": "Standard",
+ "opt.custom_action": "Eigene Aktion",
+ "prev.weather": "Wetter",
+ "prev.outdoor": "Außen",
+ "prev.value": "Wert {0}",
+ "prev.page_title": "Titel Seite {0}",
+ "prev.entity_page_title": "Titel Entitätenseite {0}",
+ "prev.row": "Zeile {0}",
+ "prev.relay": "Relais {0}",
+ "prev.thermostat": "Thermostat",
+ "prev.water": "Warmwasser",
+ "prev.humid": "Luftbefeuchter",
+ "prev.notif_title": "Waschmaschine",
+ "prev.notif_text": "Beispiel: Die Wäsche ist fertig. Bitte ausräumen.",
+ "prev.saver_off": "Display aus – Uhrzeit im Bildschirmschoner ist deaktiviert",
+ "common.entity": "Entität",
+ "common.text_color": "Textfarbe",
+ "common.show": "Anzeigen",
+ "common.font_size": "Schriftgröße",
+ "common.icon": "Icon",
+ "common.icon_color": "Icon-Farbe",
+ "common.color": "Farbe",
+ "common.title": "Titel",
+ "common.confirm": "Vor dem Auslösen nachfragen",
+ "common.heading": "Überschrift",
+ "common.label": "Beschriftung",
+ "common.align": "Werte ausrichten",
+ "common.calib_ref": "Referenzsensor zum Kalibrieren",
+ "common.date_format": "Datumsformat",
+ "common.time_format": "Uhrzeitformat",
+ "common.fallback": "Lokaler Fallback: Taste schaltet das Relais, wenn HA nicht erreichbar ist",
+ "common.field": "Feld {0}",
+ "common.state_entity": "Status-Entität (optional)",
+ "hw.title_left": "Linke Hardware-Taste",
+ "hw.title_right": "Rechte Hardware-Taste",
+ "hw.sub": "Ohne Entität schaltet sie Relais {0}.",
+ "hw.label_type": "Beschriftung als",
+ "hw.label": "Beschriftung (max. 10 Zeichen)",
+ "hw.label_icon": "Beschriftungs-Icon",
+ "hw.click": "Eigene Aktion beim Klicken",
+ "hw.double": "Aktion beim Doppelklick",
+ "hw.hold": "Gedrückt halten",
+ "hw.hold_action": "Eigene Aktion beim Halten",
+ "hw.bar_on": "Balkenfarbe wenn an (beide Tasten)",
+ "hw.bar_off": "Balkenfarbe wenn aus (beide Tasten)",
+ "clock.title": "Uhrzeit und Datum",
+ "clock.sub": "Format und Farben auf der Startseite",
+ "clock.time_color": "Farbe Uhrzeit",
+ "clock.date_color": "Farbe Datum",
+ "weather.title": "Wetter",
+ "weather.sub": "Wettersymbol und Vorhersageseiten",
+ "weather.entity": "Wetter-Entität",
+ "weather.max_first": "Vorhersage: Höchstwert zuerst",
+ "outdoor.title": "Außentemperatur",
+ "outdoor.sub": "Wert neben dem Wettersymbol",
+ "outdoor.sensor": "Temperatursensor",
+ "indoor.title": "Innentemperatur",
+ "indoor.sub": "Ohne Sensor zeigt das Panel seinen eigenen Wert.",
+ "indoor.sensor": "Sensor oder Thermostat",
+ "relay.title": "Chip Relais {0}",
+ "relay.sub": "Erscheint oben links, wenn Relais {0} an ist.",
+ "relay.override": "Entität überschreiben (optional)",
+ "climate.title_chip": "Thermostat",
+ "climate.title_page": "Klimaseite",
+ "climate.sub": "Klima-Chip oben und Klimaseite",
+ "climate.entity": "Thermostat-Entität",
+ "climate.entity_hint": "Für lokale Regelung den Thermostat des Panels selbst wählen.",
+ "climate.chip_vis": "Klima-Chip anzeigen",
+ "climate.embedded": "Eingebauter Thermostat – Entität überschreiben",
+ "climate.embedded_hint": "Nur nötig, wenn die Entität umbenannt wurde (z. B. _2).",
+ "climate.use_ref": "Eingebauter Thermostat regelt auf den Referenzsensor",
+ "climate.btn_size": "Icon-Größe der Klima-Buttons",
+ "chip.title": "Chip {0}",
+ "chip.sub": "Statussymbol oben, erscheint wenn die Entität aktiv ist",
+ "chip.inverted": "Umkehren: zeigen, wenn inaktiv",
+ "chip.size": "Icon-Größe aller Chips",
+ "chip.lead": "Vorlaufzeit für Kalender-Chips",
+ "val.title": "Entitätswert {0}",
+ "val.sub_top": "Steht oben rechts in der Statusleiste.",
+ "val.sub_left": "Zeile links auf der Startseite",
+ "val.graph": "Verlauf als Grafik öffnen",
+ "val.graph_min": "Grafik Minimum",
+ "val.graph_max": "Grafik Maximum",
+ "cb.title": "Startseiten-Button {0}",
+ "cb.sub7": "Feldname der Entität ist hier „alarm“.",
+ "cb.sub": "Schnellzugriff rechts auf der Startseite",
+ "cb.size": "Icon-Größe aller Buttons",
+ "qr.title": "QR-Code",
+ "qr.sub": "Button und Seite, z. B. für Gäste-WLAN",
+ "qr.entity": "Inhalt aus Entität",
+ "qr.value": "Fester Inhalt",
+ "qr.value_hint": "Für WLAN: WIFI:S:Name;T:WPA;P:Passwort;;",
+ "qr.icon": "Button-Icon",
+ "qr.color": "Button-Farbe",
+ "ents.title": "Button Entitätenseiten",
+ "ents.sub": "Öffnet die vier Entitätenseiten",
+ "ents.show_icons": "Icons der Entitäten zeigen",
+ "util.title": "Hilfsprogramme",
+ "util.sub": "Energiefluss-Seite (Haus, Netz, bis zu 6 Gruppen)",
+ "util.enabled": "Icon auf der Startseite zeigen",
+ "notif.title": "Benachrichtigungen",
+ "notif.sub": "Symbol erscheint, wenn eine Benachrichtigung ans Panel geschickt wurde",
+ "notif.read": "Farbe gelesen",
+ "notif.unread": "Farbe ungelesen",
+ "bpt.title": "Buttonseite {0}",
+ "bpt.sub": "Überschrift und Icon-Größe",
+ "bpt.size": "Icon-Größe aller Buttonseiten",
+ "bpt.tap": "Verhalten beim Antippen",
+ "bpt.unavail": "Aussehen nicht verfügbarer Buttons",
+ "bp.title": "Buttonseite {0} · Button {1}",
+ "bp.state_entity_hint": "Zeigt den Zustand einer anderen Entität an.",
+ "bp.state_value": "Zustand für „an“ (optional)",
+ "bp.state_value_hint": "z. B. heat oder home",
+ "bp.action": "Eigene Aktion beim Antippen",
+ "ept.title": "Entitätenseite {0}",
+ "ep.title": "Entitätenseite {0} · Zeile {1}",
+ "modes.title": "Betriebsarten",
+ "modes.wh": "Die Leiste zeigt automatisch, was der Warmwasserbereiter kann. Dafür gibt es keine Einstellung.",
+ "modes.cl": "Die Leiste zeigt automatisch die Modi deines Thermostats (Heizen, Kühlen, Aus …). Dafür gibt es keine Einstellung.",
+ "clb.title_left": "Klimaseite · Button links",
+ "clb.title_right": "Klimaseite · Button rechts",
+ "clb.sub": "Eigener Button auf allen Klimaseiten",
+ "clb.hold": "Aktion beim Gedrückthalten",
+ "clb.size": "Icon-Größe beider Buttons",
+ "cv.title": "{0} · Wert {1}",
+ "cv.sub": "Zeile unter dem aktuellen Wert",
+ "whhead.text": "Die Seite öffnet sich, wenn du einen Button mit einer water_heater-Entität antippst. Kopf, Temperatur und Sollwert kommen von dieser Entität.",
+ "huhead.text": "Die Seite öffnet sich, wenn du einen Button mit einer humidifier-Entität antippst. Feuchte und Sollwert kommen von dieser Entität.",
+ "ut.head_title": "Hilfsprogramme · Kopf",
+ "ut.head_sub": "Titel der Energiefluss-Seite",
+ "ut.head_icon": "Titel-Icon",
+ "ut.cursor": "Breite der Fluss-Markierung",
+ "ut.home_icon": "Startseiten-Icon",
+ "ut.home_icon_color": "Startseiten-Icon-Farbe",
+ "ut.node_title": "Hilfsprogramme · {0}",
+ "ut.group": "Gruppe {0}",
+ "ut.grid": "Netz",
+ "ut.house": "Haus",
+ "ut.v1": "Wert 1 (z. B. Leistung)",
+ "ut.v2": "Wert 2 (z. B. Energie heute)",
+ "ut.line_ref": "Richtungs-Referenz (Sensor mit +/−)",
+ "ut.line_inv": "Richtung umkehren",
+ "ut.main_ref": "Hauptleitung · Richtungs-Referenz",
+ "ut.main_inv": "Hauptleitung · Richtung umkehren",
+ "ut.group_sub": "Knoten im Energiefluss, z. B. PV, Speicher, Wallbox",
+ "ss.title": "Bildschirmschoner",
+ "ss.sub": "Erscheint nach einiger Zeit ohne Berührung",
+ "ss.show_time": "Uhrzeit anzeigen",
+ "ss.font": "Schriftgröße der Uhrzeit",
+ "ss.font_color": "Farbe der Uhrzeit",
+ "ss.bg": "Hintergrundfarbe",
+ "ss.wake": "Aufweck-Sensoren",
+ "ss.wake_hint": "z. B. Bewegungsmelder im Flur",
+ "sec.device": "Gerät",
+ "sec.sub": "{0} Felder · Bezeichnungen aus dem Blueprint übersetzt",
+ "gen.title": "Allgemein",
+ "gen.alias": "Name der Automation",
+ "gen.description": "Beschreibung",
+ "gen.device": "NSPanel-Gerät",
+ "gen.temp_unit": "Temperatureinheit",
+ "gen.decimal": "Dezimaltrennzeichen",
+ "gen.compact": "Einheiten kompakt anzeigen",
+ "gen.fb_on": "Standard-Iconfarbe wenn an",
+ "gen.fb_off": "Standard-Iconfarbe wenn aus",
+ "model.label": "Panel-Modell",
+ "model.auto": "Automatisch: {0}",
+ "model.eu": "NSPanel EU",
+ "model.us": "NSPanel US (hochkant)",
+ "model.usl": "NSPanel US quer",
+ "model.usll": "NSPanel US quer, Tasten links"
+}

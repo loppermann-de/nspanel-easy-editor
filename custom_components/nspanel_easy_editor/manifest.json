@@ -1,0 +1,28 @@
+{
+  "domain": "nspanel_easy_editor",
+  "name": "NSPanel Easy Editor",
+  "codeowners": [
+    "@loppermann-de"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom"
+  ],
+  "documentation": "https://github.com/loppermann-de/nspanel-easy-editor",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/loppermann-de/nspanel-easy-editor/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0",
+  "zeroconf": [
+    {
+      "type": "_esphomelib._tcp.local.",
+      "properties": {
+        "project_name": "edwardtfn.nspanel-easy"
+      }
+    }
+  ]
+}

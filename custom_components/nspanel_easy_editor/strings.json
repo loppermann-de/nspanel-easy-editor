@@ -1,0 +1,15 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NSPanel Easy Editor",
+        "description": "Adds a sidebar panel with a graphical editor for your NSPanel Easy automations. Only administrators can open it."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "NSPanel Easy Editor is already set up.",
+      "removed_by_user": "Removed by the user. Add it again via \"Add integration\".",
+      "already_configured": "NSPanel Easy Editor is already set up."
+    }
+  }
+}
